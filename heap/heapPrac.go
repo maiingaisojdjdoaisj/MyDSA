@@ -1,4 +1,4 @@
-package main
+package heapPractices
 
 import (
 	_ "container/heap"

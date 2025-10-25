@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 )
 
 // 给定一个字符串 s ，请你找出其中不含有重复字符的 最长 子串 的长度。
@@ -151,25 +152,26 @@ func (h *heap) down(i int, n int) {
 	}
 }
 func main() {
-	mf := Const()
-
-	// 测试用例: [6,10,2,6,5,0,6,3,1,0,0]
-	operations := []string{"addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian",
-		"addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian",
-		"addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian",
-		"addNum", "findMedian", "addNum", "findMedian"}
-	values := []int{6, 0, 10, 0, 2, 0, 6, 0, 5, 0, 0, 0, 6, 0, 3, 0, 1, 0, 0, 0, 0, 0}
-	res := []float64{}
-	// 执行操作
-	for i, op := range operations {
-		if op == "addNum" {
-			mf.AddNum(values[i])
-			fmt.Printf("添加数字: %d\n", values[i])
-		} else {
-			median := mf.FindMedian()
-			res = append(res, median)
-		}
-	}
-	fmt.Println(res)
+	//mf := Const()
+	//
+	//// 测试用例: [6,10,2,6,5,0,6,3,1,0,0]
+	//operations := []string{"addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian",
+	//	"addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian",
+	//	"addNum", "findMedian", "addNum", "findMedian", "addNum", "findMedian",
+	//	"addNum", "findMedian", "addNum", "findMedian"}
+	//values := []int{6, 0, 10, 0, 2, 0, 6, 0, 5, 0, 0, 0, 6, 0, 3, 0, 1, 0, 0, 0, 0, 0}
+	//res := []float64{}
+	//// 执行操作
+	//for i, op := range operations {
+	//	if op == "addNum" {
+	//		mf.AddNum(values[i])
+	//		fmt.Printf("添加数字: %d\n", values[i])
+	//	} else {
+	//		median := mf.FindMedian()
+	//		res = append(res, median)
+	//	}
+	//}
+	//fmt.Println(res)
 	//[null,null,6.00000,null,8.00000,null,6.00000,null,6.00000,null,6.00000,null,5.50000,null,6.00000,null,5.50000,null,5.00000,null,4.00000,null,3.00000]
+	fmt.Println(rand.Float64())
 }

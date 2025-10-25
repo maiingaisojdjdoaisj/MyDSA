@@ -1,4 +1,4 @@
-package main
+package heapPractices
 
 func topKFrequent(nums []int, k int) []int {
 	heapmap := Newheapmap(nums)

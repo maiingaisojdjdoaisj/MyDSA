@@ -1,7 +1,5 @@
 package main
 
-import "fmt"
-
 type BinaryNode struct {
 	Val         int
 	Left, Right *BinaryNode
@@ -54,11 +52,32 @@ func pathSum(root *BinaryNode, targetSum int) [][]int {
 	dfs(root, 0)
 	return res
 }
-func main() {
-	//BT := []interface{}{5, 4, 8, 11, nil, 13, 4, 7, 2, nil, nil, 5, 1}
-	//root := BuildBinaryTrees(BT)
-	//res := pathSum(root, 22)
-	//fmt.Println(res)
-	fmt.Println()
 
+func dfs(root *BinaryNode) *BinaryNode {
+	if root == nil {
+		return nil
+	}
+	leftTail := dfs(root.Left)
+	rightTail := dfs(root.Right)
+	if leftTail != nil {
+		leftTail.Right = root.Right // 左子树链表 -> 右子树链表
+		root.Right = root.Left      // 当前节点 -> 左右子树合并后的链表
+		root.Left = nil
+	}
+	if rightTail != nil {
+		return rightTail
+	}
+	if leftTail != nil {
+		return leftTail
+	}
+	return root
+}
+
+func flatten(root *BinaryNode) {
+	dfs(root)
+}
+func main() {
+	BT := []interface{}{1, 2, 5, 3, 4, nil, 6}
+	root := BuildBinaryTrees(BT)
+	flatten(root)
 }
